@@ -1,5 +1,5 @@
 import React from 'react'
-import { withStyles } from '@material-ui/core/styles'
+import { withStyles } from '@mui/styles'
 import PropTypes from 'prop-types'
 import SimpleTable from '../../Common/Table/SimpelTable'
 import LinkDisp from '../../Common/LinkDisp'

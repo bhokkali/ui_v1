@@ -1,16 +1,16 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 import classNames from 'classnames'
-import CheckCircleIcon from '@material-ui/icons/CheckCircle'
-import ErrorIcon from '@material-ui/icons/Error'
-import InfoIcon from '@material-ui/icons/Info'
-import CloseIcon from '@material-ui/icons/Close'
-import green from '@material-ui/core/colors/green'
-import amber from '@material-ui/core/colors/amber'
-import IconButton from '@material-ui/core/IconButton'
-import SnackbarContent from '@material-ui/core/SnackbarContent'
-import WarningIcon from '@material-ui/icons/Warning'
-import { withStyles } from '@material-ui/core/styles'
+import CheckCircleIcon from '@mui/icons-material/CheckCircle'
+import ErrorIcon from '@mui/icons-material/Error'
+import InfoIcon from '@mui/icons-material/Info'
+import CloseIcon from '@mui/icons-material/Close'
+import { green } from '@mui/material/colors'
+import { amber } from '@mui/material/colors'
+import IconButton from '@mui/material/IconButton'
+import SnackbarContent from '@mui/material/SnackbarContent'
+import WarningIcon from '@mui/icons-material/Warning'
+import { withStyles } from '@mui/styles'
 
 const variantIcon = {
   success: CheckCircleIcon,
@@ -22,26 +22,35 @@ const variantIcon = {
 const styles1 = theme => ({
   success: {
     backgroundColor: green[600],
+    borderRadius: '10px !important',
+    boxShadow: '0 4px 16px rgba(76,175,80,0.3) !important',
   },
   error: {
     backgroundColor: theme.palette.error.dark,
+    borderRadius: '10px !important',
+    boxShadow: '0 4px 16px rgba(211,47,47,0.3) !important',
   },
   info: {
     backgroundColor: theme.palette.primary.dark,
+    borderRadius: '10px !important',
+    boxShadow: '0 4px 16px rgba(25,118,210,0.3) !important',
   },
   warning: {
     backgroundColor: amber[700],
+    borderRadius: '10px !important',
+    boxShadow: '0 4px 16px rgba(255,160,0,0.3) !important',
   },
   icon: {
     fontSize: 20,
   },
   iconVariant: {
     opacity: 0.9,
-    marginRight: theme.spacing.unit,
+    marginRight: theme.spacing(1),
   },
   message: {
     display: 'flex',
     alignItems: 'center',
+    fontWeight: 500,
   },
 })
 

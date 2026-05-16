@@ -3,58 +3,70 @@ import _ from 'lodash'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
 import { Link } from 'react-router-dom'
-import { withStyles } from '@material-ui/core/styles'
+import { withStyles } from '@mui/styles'
 import PropTypes from 'prop-types'
-import Grid from '@material-ui/core/Grid'
+import Grid from '@mui/material/Grid'
 
 const styles = theme => ({
     dashboardBox: {
-        height: "90px",
+        minHeight: 80,
     },
     textLink: {
         color: '#fff',
         textDecoration: 'none',
         cursor: 'pointer',
         textAlign: 'left',
-        padding: 5,
-        marginTop: 8
+        padding: '0 8px',
+        fontSize: 14,
+        fontWeight: 600,
+        letterSpacing: '0.2px',
     },
     dashBlock: {
         display: 'flex',
-        background: '#265985',
+        alignItems: 'stretch',
+        background: 'linear-gradient(135deg, #1565c0 0%, #0d47a1 100%)',
         color: '#fff',
         margin: 5,
-        borderRadius: "0px 10px 10px 0px",
+        borderRadius: 12,
         textDecoration: 'none',
+        overflow: 'hidden',
+        transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+        boxShadow: '0 2px 8px rgba(21, 101, 192, 0.2)',
         '&:hover': {
-            textDecoration: 'underline',
-            backgroundColor: '#05355f'
-            //backgroundColor: "#ff6a00"
+            textDecoration: 'none',
+            transform: 'translateY(-3px)',
+            boxShadow: '0 6px 20px rgba(21, 101, 192, 0.35)',
           },
     },
     dashDesign: {
-        width: 10,
-        background: "#ff6a00"
+        width: 6,
+        background: 'linear-gradient(180deg, #ff6a00 0%, #ff9800 100%)',
+        borderRadius: '4px 0 0 4px',
+        flexShrink: 0,
     },
     dashLabelBlock: {
         display: 'flex',
-        padding: "20px 5px"
+        alignItems: 'center',
+        padding: '16px 12px',
     },
     disabledBlock: {
-        background: "#265985",
-        opacity: 0.6,
+        background: 'linear-gradient(135deg, #78909c 0%, #546e7a 100%)',
+        opacity: 0.5,
         display: 'flex',
+        alignItems: 'stretch',
         color: '#fff',
         margin: 5,
-        borderRadius: "0px 10px 10px 0px",
+        borderRadius: 12,
         textDecoration: 'none',
+        overflow: 'hidden',
     },
     disabledTextLink: {
         color: '#fff',
         textDecoration: 'none',
         textAlign: 'left',
-        padding: 5,
-        marginTop: 8
+        padding: '0 8px',
+        fontSize: 14,
+        fontWeight: 600,
     },
   });
 

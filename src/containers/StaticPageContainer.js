@@ -1,7 +1,7 @@
 import React from 'react';
-import { withStyles } from '@material-ui/core/styles'
-import CssBaseline from '@material-ui/core/CssBaseline';
-import Container from '@material-ui/core/Container';
+import { withStyles } from '@mui/styles'
+import CssBaseline from '@mui/material/CssBaseline';
+import Container from '@mui/material/Container';
 import Header from '../components/Layout/Header'
 import Footer from '../components/Layout/Footer'
 import NotFound from '../components/Pages/NotFound'

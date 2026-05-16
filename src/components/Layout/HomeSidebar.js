@@ -1,14 +1,17 @@
 import React from 'react'
-import { makeStyles } from '@material-ui/core/styles';
-import Grid from '@material-ui/core/Grid';
-import Typography from '@material-ui/core/Typography';
-import Link from '@material-ui/core/Link';
-import Paper from '@material-ui/core/Paper';
+import { makeStyles } from '@mui/styles';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+import Link from '@mui/material/Link';
+import Paper from '@mui/material/Paper';
 
 const useStyles = makeStyles(theme => ({
   sidebarAboutBox: {
-    padding: theme.spacing(2),
-    backgroundColor: theme.palette.grey[200],
+    padding: theme.spacing(3),
+    backgroundColor: '#f5f7fa',
+    borderRadius: 14,
+    border: '1px solid #e8ecf0',
+    animation: 'slideInRight 0.5s ease-out 0.3s both',
   },
   sidebarSection: {
     marginTop: theme.spacing(3),

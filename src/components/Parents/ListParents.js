@@ -1,6 +1,6 @@
 import React from 'react'
 import _ from 'lodash'
-import { withStyles } from '@material-ui/core/styles'
+import { withStyles } from '@mui/styles'
 import SimpleTable from '../Common/Table/SimpelTable'
 import LinkDisp from '../Common/LinkDisp'
 import PaginatedTable from '../Common/Table/PaginatedTable'

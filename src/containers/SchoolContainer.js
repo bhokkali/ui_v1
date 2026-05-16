@@ -1,9 +1,9 @@
 import React from 'react'
 import { connect } from 'react-redux'
 import { bindActionCreators } from 'redux'
-import { withStyles } from '@material-ui/core/styles'
+import { withStyles } from '@mui/styles'
 import { removeAuthInfo, userLogout } from '../store/Auth/actionCreator'
-import Container from '@material-ui/core/Container';
+import Container from '@mui/material/Container';
 import Header from '../components/Layout/Header'
 import Footer from '../components/Layout/Footer'
 import { getUrlParams, isEmpty } from '../components/Common/Utility/Utils'
@@ -23,7 +23,9 @@ import AdminContainer from './AdminContainer'
 
 const useStyles = {
     mainContainer: {
-      padding: '10px 0px'
+      padding: '16px 0px',
+      animation: 'fadeIn 0.4s ease-out both',
+      minHeight: 'calc(100vh - 200px)',
     }
   };
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import Dashbord from '../components/Dashboard/Dashboard'
+import Dashboard from '../components/Dashboard/Dashboard'
 
 export class DashboardContainer extends React.Component {
 
@@ -7,7 +7,7 @@ export class DashboardContainer extends React.Component {
         const { authInfo, subadminInfo } = this.props
         return (
             <React.Fragment>
-                <Dashbord authInfo={authInfo.data} subadminInfo={subadminInfo} />
+                <Dashboard authInfo={authInfo.data} subadminInfo={subadminInfo} />
             </React.Fragment>
         )
     }

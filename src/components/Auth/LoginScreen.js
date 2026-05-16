@@ -1,15 +1,15 @@
 import React from 'react'
 import _ from 'lodash'
-import { withStyles } from '@material-ui/core/styles';
+import { withStyles } from '@mui/styles';
 import PropTypes from 'prop-types'
-import Grid from '@material-ui/core/Grid';
-import TextField from '@material-ui/core/TextField';
-import Button from '@material-ui/core/Button';
-import Paper from '@material-ui/core/Paper';
-import FormControl from '@material-ui/core/FormControl';
-import InputLabel from '@material-ui/core/InputLabel';
-import MenuItem from '@material-ui/core/MenuItem';
-import Select from '@material-ui/core/Select';
+import Grid from '@mui/material/Grid';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
+import Paper from '@mui/material/Paper';
+import FormControl from '@mui/material/FormControl';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 import { getCurrentAcademicYear, isEmpty, getUrlParams } from '../Common/Utility/Utils'
 
 const styles = {
@@ -17,13 +17,39 @@ const styles = {
       display: 'inline',
     },
     paper: {
-        padding: 10,
+        padding: '40px 32px',
+        borderRadius: 16,
+        maxWidth: 440,
+        margin: '40px auto',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.08)',
+        animation: 'scaleIn 0.4s ease-out both',
     },
     formControl: {
         marginBottom: 20,
     },
     selectBox: {
-        width: 200,
+        width: '100%',
+    },
+    loginHeader: {
+        textAlign: 'center',
+        marginBottom: 24,
+    },
+    loginTitle: {
+        fontSize: 24,
+        fontWeight: 700,
+        color: '#1a237e',
+        margin: '8px 0 4px',
+    },
+    loginSubtitle: {
+        fontSize: 14,
+        color: '#888',
+    },
+    accentBar: {
+        width: 40,
+        height: 4,
+        borderRadius: 2,
+        background: 'linear-gradient(90deg, #1565c0, #ff6a00)',
+        margin: '12px auto 0',
     }
 }
 
@@ -74,16 +100,20 @@ export class LoginScreen extends React.Component {
         console.log(this.state)
         return (
             <Paper className={classes.paper}>
-            <Grid container>
+            <Grid container spacing={2}>
                 <Grid item xs={12}>
-                    <h2> School Login</h2>
+                    <div className={classes.loginHeader}>
+                        <div className={classes.loginTitle}>School Login</div>
+                        <div className={classes.loginSubtitle}>Sign in to your Bhokkali account</div>
+                        <div className={classes.accentBar} />
+                    </div>
                 </Grid>
                 <Grid item xs={12}>
                     <TextField
-                        id="outlined-with-placeholder"
-                        label="Enter User Name"
-                        placeholder="Placeholder"
-                        className={classes.textField}
+                        id="login-username"
+                        label="User Name"
+                        placeholder="Enter your username"
+                        fullWidth
                         margin="normal"
                         variant="outlined"
                         value={this.state.login_name}
@@ -92,20 +122,20 @@ export class LoginScreen extends React.Component {
                 </Grid>
                 <Grid item xs={12}>
                     <TextField
-                        id="outlined-with-placeholder"
-                        label="Enter Password*"
+                        id="login-password"
+                        label="Password"
                         type='password'
-                        placeholder="Placeholder"
-                        className={classes.textField}
+                        placeholder="Enter your password"
+                        fullWidth
                         margin="normal"
                         variant="outlined"
                         value={this.state.login_pwd}
                         onChange={this.handleChange('login_pwd')}
                     />
                 </Grid>
-                <Grid item  xs={12} sm={12} md={12}>
-                    <FormControl className={classes.formControl}>
-                        <InputLabel htmlFor="age-simple">Select Academic Year*</InputLabel>
+                <Grid item xs={12}>
+                    <FormControl className={classes.formControl} fullWidth>
+                        <InputLabel htmlFor="academic-year">Academic Year</InputLabel>
                         <Select
                             value={this.state.academic_year_id}
                             onChange={this.handleChange('academic_year_id')}
@@ -117,16 +147,17 @@ export class LoginScreen extends React.Component {
                         </Select>
                     </FormControl> 
                 </Grid>
-                <Grid item xs={12}>
+                <Grid item xs={12} style={{ marginTop: 8 }}>
                     <Button
                         variant="contained"
                         color="primary"
                         onClick={this.handleSubmit}
-                        className={classes.button}
+                        fullWidth
+                        size="large"
+                        style={{ padding: '12px 0', fontSize: 16, fontWeight: 600, borderRadius: 10 }}
                     >
-                        Submit
-                </Button>
-                {/*<span className={classes.navLink} onClick={changeModeCB('Forgot')}>Forgot Password</span>*/}
+                        Sign In
+                    </Button>
                 </Grid>
             </Grid>
             </Paper>

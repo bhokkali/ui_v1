@@ -1,12 +1,12 @@
 import React from 'react'
 import _ from 'lodash'
-import { withStyles } from '@material-ui/core/styles'
-import Grid from '@material-ui/core/Grid';
-import Paper from '@material-ui/core/Paper';
-import TextField from '@material-ui/core/TextField';
-import FormControl from '@material-ui/core/FormControl';
-import InputLabel from '@material-ui/core/InputLabel';
-import Select from '@material-ui/core/Select';
+import { withStyles } from '@mui/styles'
+import Grid from '@mui/material/Grid';
+import Paper from '@mui/material/Paper';
+import TextField from '@mui/material/TextField';
+import FormControl from '@mui/material/FormControl';
+import InputLabel from '@mui/material/InputLabel';
+import Select from '@mui/material/Select';
 import AddPromotion from './AddPromotion'
 import { getNextAcademicYear } from '../Common/Utility/Utils'
 import Heading from '../Common/Heading'

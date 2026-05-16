@@ -1,15 +1,23 @@
 import React from 'react'
-import { makeStyles } from '@material-ui/core/styles';
-import Typography from '@material-ui/core/Typography';
-import Grid from '@material-ui/core/Grid';
-import Divider from '@material-ui/core/Divider';
+import { makeStyles } from '@mui/styles';
+import Typography from '@mui/material/Typography';
+import Grid from '@mui/material/Grid';
+import Divider from '@mui/material/Divider';
 
 const useStyles = makeStyles(theme => ({
   postText: {
-    marginTop: 10,
+    marginTop: 12,
     fontSize: 15,
     textAlign: 'justify',
-    color: '#000000ba'
+    color: '#555',
+    lineHeight: 1.8,
+  },
+  contentWrapper: {
+    animation: 'slideInLeft 0.5s ease-out 0.2s both',
+  },
+  heading: {
+    fontWeight: 700,
+    color: '#1a237e',
   }
 }));
 
@@ -17,8 +25,8 @@ export default function MainContent(props) {
   const classes = useStyles();
     return (
         <React.Fragment>
-            <Grid item xs={12} md={8}>
-              <Typography variant="h6" gutterBottom>
+            <Grid item xs={12} md={8} className={classes.contentWrapper}>
+              <Typography variant="h6" gutterBottom className={classes.heading}>
                 From the Bhokkali
               </Typography>
               <Divider />

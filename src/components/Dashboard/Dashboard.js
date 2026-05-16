@@ -1,22 +1,80 @@
 import React from 'react'
-import { withStyles } from '@material-ui/core/styles'
+import { withStyles } from '@mui/styles'
 import PropTypes from 'prop-types'
-import Grid from '@material-ui/core/Grid'
-import Paper from '@material-ui/core/Paper'
+import Grid from '@mui/material/Grid'
+import Paper from '@mui/material/Paper'
+import Typography from '@mui/material/Typography'
+import Box from '@mui/material/Box'
 import DashboardBlock from './DashboardBlock'
-import LocationCity from '@material-ui/icons/LocationCity'
-import ViewComfy from '@material-ui/icons/ViewComfy'
-import Assignment from '@material-ui/icons/Assignment'
-import CalendarToday from '@material-ui/icons/CalendarToday'
-import SpeakerNotes from '@material-ui/icons/SpeakerNotes'
-import LocalLibrary from '@material-ui/icons/LocalLibrary'
-import WC from '@material-ui/icons/Wc'
-import PeopleAlt from '@material-ui/icons/PeopleAlt'
-import FormatListNumbered from '@material-ui/icons/FormatListNumbered'
-import HourglassEmpty from '@material-ui/icons/HourglassEmpty'
-import PlaylistAddCheck from '@material-ui/icons/PlaylistAddCheck'
-import AccountCircle from '@material-ui/icons/AccountCircle'
+import LocationCity from '@mui/icons-material/LocationCity'
+import ViewComfy from '@mui/icons-material/ViewComfy'
+import Assignment from '@mui/icons-material/Assignment'
+import CalendarToday from '@mui/icons-material/CalendarToday'
+import SpeakerNotes from '@mui/icons-material/SpeakerNotes'
+import LocalLibrary from '@mui/icons-material/LocalLibrary'
+import WC from '@mui/icons-material/Wc'
+import PeopleAlt from '@mui/icons-material/PeopleAlt'
+import FormatListNumbered from '@mui/icons-material/FormatListNumbered'
+import HourglassEmpty from '@mui/icons-material/HourglassEmpty'
+import PlaylistAddCheck from '@mui/icons-material/PlaylistAddCheck'
+import AccountCircle from '@mui/icons-material/AccountCircle'
+import School from '@mui/icons-material/School'
 import Heading from '../Common/Heading'
+
+const statCardColors = [
+    { bg: '#e3f2fd', icon: '#1565c0', border: '#90caf9' },
+    { bg: '#e8f5e9', icon: '#2e7d32', border: '#a5d6a7' },
+    { bg: '#fff3e0', icon: '#e65100', border: '#ffcc80' },
+    { bg: '#fce4ec', icon: '#c62828', border: '#ef9a9a' },
+    { bg: '#f3e5f5', icon: '#6a1b9a', border: '#ce93d8' },
+    { bg: '#e0f2f1', icon: '#00695c', border: '#80cbc4' },
+    { bg: '#fff8e1', icon: '#f57f17', border: '#ffe082' },
+    { bg: '#e8eaf6', icon: '#283593', border: '#9fa8da' },
+];
+
+const StatCard = ({ icon, label, count, color, link }) => (
+    <Paper
+        elevation={0}
+        style={{
+            padding: '20px 16px',
+            borderRadius: 12,
+            backgroundColor: color.bg,
+            border: `1px solid ${color.border}`,
+            cursor: link ? 'pointer' : 'default',
+            transition: 'transform 0.2s, box-shadow 0.2s',
+            minWidth: 160,
+        }}
+        onMouseEnter={(e) => {
+            e.currentTarget.style.transform = 'translateY(-2px)';
+            e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+        }}
+        onMouseLeave={(e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = 'none';
+        }}
+        onClick={() => { if (link) window.location.href = link; }}
+    >
+        <Box style={{ display: 'flex', alignItems: 'center', marginBottom: 8 }}>
+            <Box style={{
+                backgroundColor: color.icon,
+                borderRadius: 8,
+                padding: 8,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: 12,
+            }}>
+                {React.cloneElement(icon, { style: { fontSize: 28, color: '#fff' } })}
+            </Box>
+            <Typography variant="body2" style={{ color: '#555', fontWeight: 500 }}>
+                {label}
+            </Typography>
+        </Box>
+        <Typography variant="h4" style={{ fontWeight: 700, color: color.icon }}>
+            {count !== undefined && count !== null ? count : '-'}
+        </Typography>
+    </Paper>
+);
 
 const styles = {
     root: {
@@ -25,7 +83,10 @@ const styles = {
       },
       paper: {
         margin: '10px 10px',
-        padding: '10px',
+        padding: '16px',
+        borderRadius: 14,
+        border: '1px solid #e8ecf0',
+        boxShadow: '0 2px 12px rgba(0,0,0,0.04)',
       },
       margin10: {
         margin: 10,
@@ -57,7 +118,14 @@ const styles = {
         height: 30,
         padding: 5,
         borderTop: '1px solid #fff'
-      }
+      },
+      welcomeBanner: {
+        background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
+        color: '#fff',
+        borderRadius: 12,
+        padding: '24px 28px',
+        marginBottom: 16,
+      },
   };
 
 export class Dashboard extends React.Component {
@@ -67,7 +135,6 @@ export class Dashboard extends React.Component {
             position: 'D'
         }
     }
-
 
     handleChange = (stName) => event => {
         this.setState({ [stName]: event.target.value })
@@ -79,49 +146,153 @@ export class Dashboard extends React.Component {
 
     render () {
         const { classes, authInfo } = this.props
-        console.log('authInfo <><>')
-        console.log(authInfo)
         return (
-            <div>
+            <div className="animate-fadeIn">
                 <Grid container>
                     {authInfo && 
                     <React.Fragment>
-                    <Grid item xs={12} sm={4} md={4} className={classes.marginLeft20}>
-                        <Grid container>
-                            <Grid item xs={12}>
-                                {authInfo.isAdmin ? (
-                                    <Paper className={classes.paper}>
-                                        <Grid item xs={12}>
-                                            <Heading
-                                                label='OverAll Details'
-                                            />
-                                        </Grid>
-                                        <Grid item xs={12} className={classes.infoRow}>Total Schools : 0</Grid>
-                                        <Grid item xs={12} className={classes.infoRow}>Total Active Schools : 0</Grid>
-                                        <Grid item xs={12} className={classes.infoRow}>Total Active Students : 0</Grid>
-                                        <Grid item xs={12} className={classes.infoRow}>Total Active Teachers : 0</Grid>
-                                    </Paper>
-                                ) : (
-                                    <Paper className={classes.paper}>
-                                        <Grid item xs={12}>
-                                            <Heading
-                                                label='School Details'
-                                            />
-                                        </Grid>
-                                        <Grid item xs={12} className={classes.infoRow}>Academic Year : {authInfo.academic_year}</Grid>
-                                        <Grid item xs={12} className={classes.infoRow}>Total Teachers : {authInfo.teachers_count}</Grid>
-                                        <Grid item xs={12} className={classes.infoRow}>Total Grades : {authInfo.grades_count}</Grid>
-                                        <Grid item xs={12} className={classes.infoRow}>Total Parents : {authInfo.parents_count}</Grid>
-                                        <Grid item xs={12} className={classes.infoRow}>Total Students : {authInfo.students_count}</Grid>
-                                    </Paper>
-                                )}
-                                
+
+                    {/* Welcome Banner */}
+                    <Grid item xs={12} style={{ padding: '10px' }} className="animate-fadeInUp">
+                        <Paper className={classes.welcomeBanner} elevation={0}>
+                            <Typography variant="h5" style={{ fontWeight: 700, marginBottom: 4 }}>
+                                Welcome to Bhokkali {authInfo.isAdmin ? 'Admin' : 'School'} Dashboard
+                            </Typography>
+                            <Typography variant="body1" style={{ opacity: 0.9 }}>
+                                {authInfo.isAdmin 
+                                    ? 'Manage all schools, academic years, grades, subjects and permissions.'
+                                    : `Academic Year: ${authInfo.academic_year || 'N/A'}`
+                                }
+                            </Typography>
+                        </Paper>
+                    </Grid>
+
+                    {/* Stat Cards - School View */}
+                    {!authInfo.isAdmin && (
+                        <Grid item xs={12} style={{ padding: '0 10px' }} className="animate-fadeInUp">
+                            <Grid container spacing={2} className="stagger-children">
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<LocalLibrary />}
+                                        label="Teachers"
+                                        count={authInfo.teachers_count}
+                                        color={statCardColors[0]}
+                                        link="/km?p=teachers"
+                                    />
+                                </Grid>
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<WC />}
+                                        label="Students"
+                                        count={authInfo.students_count}
+                                        color={statCardColors[1]}
+                                        link="/km?p=students"
+                                    />
+                                </Grid>
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<PeopleAlt />}
+                                        label="Parents"
+                                        count={authInfo.parents_count}
+                                        color={statCardColors[2]}
+                                        link="/km?p=parents"
+                                    />
+                                </Grid>
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<FormatListNumbered />}
+                                        label="Grades"
+                                        count={authInfo.grades_count}
+                                        color={statCardColors[3]}
+                                        link="/km?p=grades"
+                                    />
+                                </Grid>
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<Assignment />}
+                                        label="Exams"
+                                        count={authInfo.exams_count}
+                                        color={statCardColors[4]}
+                                        link="/km?p=exams"
+                                    />
+                                </Grid>
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<SpeakerNotes />}
+                                        label="Circulars"
+                                        count={authInfo.circulars_count}
+                                        color={statCardColors[5]}
+                                        link="/km?p=circulars"
+                                    />
+                                </Grid>
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<HourglassEmpty />}
+                                        label="Periods"
+                                        count={authInfo.periods_count}
+                                        color={statCardColors[6]}
+                                        link="/km?p=periods"
+                                    />
+                                </Grid>
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<CalendarToday />}
+                                        label="Calendar Events"
+                                        count={authInfo.calendar_count}
+                                        color={statCardColors[7]}
+                                        link="/km?p=calendar"
+                                    />
+                                </Grid>
                             </Grid>
                         </Grid>
-                    </Grid>
-                    
-                    <Grid item xs={12} sm={8} md={8} className={classes.root}>
-                    <Paper className={classes.paper}>
+                    )}
+
+                    {/* Stat Cards - Admin View */}
+                    {authInfo.isAdmin && (
+                        <Grid item xs={12} style={{ padding: '0 10px' }} className="animate-fadeInUp">
+                            <Grid container spacing={2} className="stagger-children">
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<School />}
+                                        label="Total Schools"
+                                        count={0}
+                                        color={statCardColors[0]}
+                                    />
+                                </Grid>
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<School />}
+                                        label="Active Schools"
+                                        count={0}
+                                        color={statCardColors[1]}
+                                    />
+                                </Grid>
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<WC />}
+                                        label="Active Students"
+                                        count={0}
+                                        color={statCardColors[2]}
+                                    />
+                                </Grid>
+                                <Grid item xs={6} sm={4} md={3}>
+                                    <StatCard
+                                        icon={<LocalLibrary />}
+                                        label="Active Teachers"
+                                        count={0}
+                                        color={statCardColors[3]}
+                                    />
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    )}
+
+                    {/* Quick Access Blocks */}
+                    <Grid item xs={12} style={{ padding: '10px' }} className="animate-fadeInUp">
+                    <Paper className={classes.paper} style={{ borderRadius: 12 }}>
+                        <Box style={{ marginBottom: 8 }}>
+                            <Heading label='Quick Access' />
+                        </Box>
                     {(!authInfo.isAdmin) ? (
                         <Grid item xs={12} className={classes.root}>
                             <DashboardBlock 

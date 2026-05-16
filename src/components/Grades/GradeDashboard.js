@@ -1,8 +1,8 @@
 import React from 'react'
-import { withStyles } from '@material-ui/core/styles'
+import { withStyles } from '@mui/styles'
 import PropTypes from 'prop-types'
 import DashboardBlock from '../Dashboard/DashboardBlock'
-import Share from '@material-ui/icons/Share'
+import Share from '@mui/icons-material/Share'
 
 const styles = {
     root: {

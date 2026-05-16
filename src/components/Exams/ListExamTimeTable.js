@@ -1,11 +1,11 @@
 import React from 'react'
 import _ from 'lodash'
-import { withStyles } from '@material-ui/core/styles'
-import Grid from '@material-ui/core/Grid';
-import Paper from '@material-ui/core/Paper';
-import FormControl from '@material-ui/core/FormControl';
-import InputLabel from '@material-ui/core/InputLabel';
-import Select from '@material-ui/core/Select';
+import { withStyles } from '@mui/styles'
+import Grid from '@mui/material/Grid';
+import Paper from '@mui/material/Paper';
+import FormControl from '@mui/material/FormControl';
+import InputLabel from '@mui/material/InputLabel';
+import Select from '@mui/material/Select';
 import SimpleTable from '../Common/Table/SimpelTable'
 import LinkDisp from '../Common/LinkDisp'
 import Heading from '../Common/Heading'

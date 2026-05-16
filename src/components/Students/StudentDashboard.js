@@ -1,10 +1,10 @@
 import React from 'react'
-import { withStyles } from '@material-ui/core/styles'
+import { withStyles } from '@mui/styles'
 import PropTypes from 'prop-types'
 import DashboardBlock from '../Dashboard/DashboardBlock'
-import Share from '@material-ui/icons/Share'
-import Grid from '@material-ui/core/Grid'
-import Paper from '@material-ui/core/Paper'
+import Share from '@mui/icons-material/Share'
+import Grid from '@mui/material/Grid'
+import Paper from '@mui/material/Paper'
 
 const styles = {
     root: {

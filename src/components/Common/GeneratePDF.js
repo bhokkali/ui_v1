@@ -1,7 +1,7 @@
 import React from 'react'
 import _ from 'lodash'
-import { withStyles } from '@material-ui/core/styles'
-import { Button } from '@material-ui/core';
+import { withStyles } from '@mui/styles'
+import Button from '@mui/material/Button';
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 

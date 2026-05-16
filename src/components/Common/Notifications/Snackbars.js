@@ -1,12 +1,12 @@
 import React from 'react'
-import Snackbar from '@material-ui/core/Snackbar'
-import { withStyles } from '@material-ui/core/styles'
+import Snackbar from '@mui/material/Snackbar'
+import { withStyles } from '@mui/styles'
 
 import SnackbarContent from './SnackbarContent'
 
 const styles = theme => ({
   margin: {
-    margin: theme.spacing.unit,
+    margin: theme.spacing(1),
   },
   snackbar: {
     zIndex: '1399 !important',

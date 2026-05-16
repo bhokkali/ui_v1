@@ -3,9 +3,9 @@ import _ from 'lodash'
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux'
 import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
+import { withStyles } from '@mui/styles';
 import { Link } from 'react-router-dom'
-import Typography from '@material-ui/core/Typography';
+import Typography from '@mui/material/Typography';
 import ExamDashboard from '../components/Exams/ExamDashboard'
 import AddExam from '../components/Exams/AddExam'
 import ListExams from '../components/Exams/ListExams'

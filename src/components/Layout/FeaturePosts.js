@@ -1,18 +1,27 @@
 import React from 'react';
-import { makeStyles } from '@material-ui/core/styles';
-import Grid from '@material-ui/core/Grid';
-import Typography from '@material-ui/core/Typography';
-import Card from '@material-ui/core/Card';
-import CardActionArea from '@material-ui/core/CardActionArea';
-import CardContent from '@material-ui/core/CardContent';
-import CardMedia from '@material-ui/core/CardMedia';
-import Hidden from '@material-ui/core/Hidden';
+import { makeStyles } from '@mui/styles';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+import Card from '@mui/material/Card';
+import CardActionArea from '@mui/material/CardActionArea';
+import CardContent from '@mui/material/CardContent';
+import CardMedia from '@mui/material/CardMedia';
+import Box from '@mui/material/Box';
 import teachApp from '../../assets/images/teach-app.jpg'
 import parentApp from '../../assets/images/parents-app.png'
 
 const useStyles = makeStyles(theme => ({
   card: {
     display: 'flex',
+    borderRadius: 14,
+    overflow: 'hidden',
+    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+    border: '1px solid #e8ecf0',
+    boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
+    '&:hover': {
+      transform: 'translateY(-4px)',
+      boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
+    },
   },
   cardDetails: {
     flex: 1,
@@ -79,13 +88,13 @@ export default function FeaturePosts(props) {
                         </Typography> */}
                       </CardContent>
                     </div>
-                    <Hidden xsDown>
+                    <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
                       <CardMedia
                         className={classes.cardMedia}
                         image={post.imageUrl}
                         title="Image title"
                       />
-                    </Hidden>
+                    </Box>
                   </Card>
                 </CardActionArea>
               </Grid>

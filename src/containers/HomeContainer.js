@@ -1,11 +1,11 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux'
-import { withStyles } from '@material-ui/core/styles'
-import CssBaseline from '@material-ui/core/CssBaseline';
-import Paper from '@material-ui/core/Paper';
-import Grid from '@material-ui/core/Grid';
-import Container from '@material-ui/core/Container';
+import { withStyles } from '@mui/styles'
+import CssBaseline from '@mui/material/CssBaseline';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
+import Container from '@mui/material/Container';
 import Header from '../components/Layout/Header'
 import Footer from '../components/Layout/Footer'
 import Banner from '../components/Layout/Banner'
@@ -17,17 +17,23 @@ import { userLogout } from '../store/Auth/actionCreator'
 const useStyles = (theme => ({
   mainFeaturedPost: {
     position: 'relative',
-    backgroundColor: theme.palette.grey[800],
-    color: theme.palette.common.white,
+    backgroundColor: '#1a237e',
+    color: '#fff',
     marginBottom: theme.spacing(4),
     backgroundImage: 'url(https://source.unsplash.com/featured/?school)',
     backgroundSize: 'cover',
     backgroundRepeat: 'no-repeat',
     backgroundPosition: 'center',
+    borderRadius: 16,
+    overflow: 'hidden',
+    minHeight: 280,
+    boxShadow: '0 8px 32px rgba(26,35,126,0.18)',
+    animation: 'fadeInUp 0.6s ease-out both',
   },
   
   mainGrid: {
-    marginTop: theme.spacing(3),
+    marginTop: theme.spacing(4),
+    animation: 'fadeInUp 0.6s ease-out 0.3s both',
   },
   
   markdown: {

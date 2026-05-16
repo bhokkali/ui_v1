@@ -1,9 +1,9 @@
 import React from 'react'
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux'
-import { withStyles } from '@material-ui/core/styles'
-import CssBaseline from '@material-ui/core/CssBaseline';
-import Container from '@material-ui/core/Container';
+import { withStyles } from '@mui/styles'
+import CssBaseline from '@mui/material/CssBaseline';
+import Container from '@mui/material/Container';
 import Header from '../components/Layout/Header'
 import Footer from '../components/Layout/Footer'
 import Login from '../components/Auth/Login'
@@ -13,7 +13,12 @@ import { getAcademicYearsMaster } from '../store/Masters/actionCreator'
 
 const useStyles = {
     mainContainer: {
-      padding: '10px 0px'
+      padding: '20px 0px',
+      minHeight: 'calc(100vh - 260px)',
+      display: 'flex',
+      alignItems: 'flex-start',
+      justifyContent: 'center',
+      animation: 'fadeInUp 0.5s ease-out both',
     }
   };
 
@@ -34,7 +39,7 @@ export class AuthContainer extends React.Component {
 
 
     forgotPassword = () => {
-        console.log('ready to do forgot passowrd')
+        console.log('ready to do forgot password')
     }
 
     render() {

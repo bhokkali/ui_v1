@@ -1,6 +1,6 @@
 import React from 'react'
 import _ from 'lodash'
-import { withStyles } from '@material-ui/core/styles'
+import { withStyles } from '@mui/styles'
 import EventCalendar from '../Common/EventCalendar/EventCalendar'
 import Heading from '../Common/Heading'
 
